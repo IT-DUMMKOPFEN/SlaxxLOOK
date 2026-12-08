@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Slaxx-Dark
+Comment=Slaxx OS Look (dunkel), basiert auf Mint-Y
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Slaxx-Dark
+MetacityTheme=Slaxx-Dark
+IconTheme=Mint-Y-Blue
+ButtonLayout=close,minimize,maximize:

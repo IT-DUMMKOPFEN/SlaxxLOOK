@@ -1,0 +1,57 @@
+// ---------------------------------------------------------------------------
+// Slaxx-Anpassungen für GTK 3 (wird ans Ende von gtk.scss / gtk-dark.scss gehängt)
+// ---------------------------------------------------------------------------
+
+// Ampel-Fensterknöpfe (Reihenfolge links kommt aus button-layout)
+$tl_close: #FF5F57;
+$tl_min:   #FEBC2E;
+$tl_max:   #28C840;
+$tl_off:   if($variant == 'dark', #4A5367, #C3C9D4);
+$tl_glyph: transparentize(black, 0.45);
+
+headerbar,
+.titlebar {
+  button.titlebutton {
+    &.close, &.maximize, &.minimize {
+      min-width: 16px;
+      min-height: 16px;
+      padding: 6px 3px;
+      margin: 0;
+      color: transparent;
+      background-color: transparent;
+      background-size: 14px 14px;
+      border-color: transparent;
+      box-shadow: none;
+      -gtk-icon-shadow: none;
+      -gtk-icon-transform: scale(0.6);
+
+      &:hover, &:active, &:checked, &:hover:backdrop, &:active:backdrop {
+        color: $tl_glyph;
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+      }
+      &:backdrop { color: transparent; @include draw_circle($tl_off); }
+    }
+
+    &.close {
+      @include draw_circle($tl_close);
+      &:hover, &:hover:backdrop { @include draw_circle(lighten($tl_close, 3%)); }
+      &:active, &:active:backdrop { @include draw_circle(darken($tl_close, 12%)); }
+    }
+    &.minimize {
+      @include draw_circle($tl_min);
+      &:hover, &:hover:backdrop { @include draw_circle(lighten($tl_min, 3%)); }
+      &:active, &:active:backdrop { @include draw_circle(darken($tl_min, 12%)); }
+    }
+    &.maximize {
+      @include draw_circle($tl_max);
+      &:hover, &:hover:backdrop { @include draw_circle(lighten($tl_max, 3%)); }
+      &:active, &:active:backdrop { @include draw_circle(darken($tl_max, 12%)); }
+    }
+  }
+}
+
+// etwas rundere Fenster
+decoration { border-radius: 10px 10px 0 0; }
+.maximized decoration, .tiled decoration, .fullscreen decoration { border-radius: 0; }

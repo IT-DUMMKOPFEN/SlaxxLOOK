@@ -1,0 +1,54 @@
+// ---------------------------------------------------------------------------
+// Slaxx-Anpassungen für GTK 4
+// ---------------------------------------------------------------------------
+$tl_close: #FF5F57;
+$tl_min:   #FEBC2E;
+$tl_max:   #28C840;
+$tl_off:   if($variant == 'dark', #4A5367, #C3C9D4);
+$tl_glyph: transparentize(black, 0.45);
+
+@mixin tl_circle($c) {
+  background-image: radial-gradient(circle, $c 0, $c 6px, transparent 6.5px);
+}
+
+windowcontrols {
+  border-spacing: 2px;
+
+  button {
+    &.close, &.maximize, &.minimize {
+      &, &:hover, &:active, &:checked, &:backdrop {
+        min-width: 16px;
+        min-height: 16px;
+        padding: 3px;
+        background-color: transparent;
+        background-size: 14px 14px;
+        border-color: transparent;
+        box-shadow: none;
+        -gtk-icon-shadow: none;
+      }
+      color: transparent;
+      -gtk-icon-transform: scale(0.6);
+      &:hover, &:active { color: $tl_glyph; }
+      &:backdrop { color: transparent; @include tl_circle($tl_off); }
+    }
+
+    &.close {
+      @include tl_circle($tl_close);
+      &:hover { @include tl_circle(lighten($tl_close, 3%)); }
+      &:active { @include tl_circle(darken($tl_close, 12%)); }
+    }
+    &.minimize {
+      @include tl_circle($tl_min);
+      &:hover { @include tl_circle(lighten($tl_min, 3%)); }
+      &:active { @include tl_circle(darken($tl_min, 12%)); }
+    }
+    &.maximize {
+      @include tl_circle($tl_max);
+      &:hover { @include tl_circle(lighten($tl_max, 3%)); }
+      &:active { @include tl_circle(darken($tl_max, 12%)); }
+    }
+  }
+}
+
+window.csd { border-radius: 10px; }
+window.csd.maximized, window.csd.tiled, window.csd.fullscreen { border-radius: 0; }

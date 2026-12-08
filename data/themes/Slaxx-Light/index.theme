@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Slaxx-Light
+Comment=Slaxx OS Look (hell), basiert auf Mint-Y
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Slaxx-Light
+MetacityTheme=Slaxx-Light
+IconTheme=Mint-Y-Blue
+ButtonLayout=close,minimize,maximize:

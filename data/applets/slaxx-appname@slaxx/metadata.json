@@ -1,0 +1,8 @@
+{
+ "uuid": "slaxx-appname@slaxx",
+ "name": "Slaxx App-Name",
+ "description": "Zeigt den Namen der aktiven App in der oberen Leiste",
+ "icon": "application-x-executable",
+ "max-instances": 1,
+ "version": "0.2"
+}

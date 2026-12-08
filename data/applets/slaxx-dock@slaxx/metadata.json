@@ -1,0 +1,8 @@
+{
+ "uuid": "slaxx-dock@slaxx",
+ "name": "Slaxx Dock-Helfer",
+ "description": "Unsichtbar. Passt die Fensterliste im Slaxx-Dock an den Abstand zum Bildschirmrand an.",
+ "icon": "view-app-grid-symbolic",
+ "max-instances": 1,
+ "version": "0.1"
+}

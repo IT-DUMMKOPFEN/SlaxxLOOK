@@ -1,0 +1,91 @@
+/* ---------- Obere Leiste ---------- */
+.panel-top {
+  background-color: rgba(10, 16, 32, 0.78);
+  box-shadow: none;
+  color: #e9eefb;
+  font-weight: normal;
+  font-size: 10.5pt;
+}
+.panel-top .applet-box {
+  padding-left: 7px;
+  padding-right: 7px;
+  border-radius: 6px;
+}
+.panel-top .applet-box:hover,
+.panel-top .applet-box:checked {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.panel-top .applet-label {
+  font-weight: normal;
+}
+.panel-top .slaxx-appname .applet-label,
+.panel-top .slaxx-appname {
+  font-weight: bold;
+}
+.panel-top .applet-separator-line { background: transparent; }
+
+/* ---------- Dock (unteres Panel) ---------- */
+/* Panel selbst unsichtbar, nur die Mitte bekommt den Dock-Hintergrund */
+.panel-bottom {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  padding: @DOCK_PAD_TOP@px 0 @DOCK_PAD_BOTTOM@px 0;
+}
+.panel-bottom .panelCenter {
+  background-color: rgba(16, 26, 50, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 0 10px;
+  spacing: 6px;
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.45);
+}
+.panel-bottom .panelLeft,
+.panel-bottom .panelRight {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* App-Symbole im Dock.
+ * Der unsichtbare Helfer slaxx-dock@slaxx sorgt dafür, dass die Einträge genau so
+ * hoch sind wie der sichtbare Dock-Kasten (ohne Abstand zum Bildschirmrand). */
+.panel-bottom .grouped-window-list-item-box,
+.panel-bottom .grouped-window-list-item-box.bottom {
+  border-width: 0;
+  border-bottom-width: 3px;
+  border-color: transparent;
+  border-radius: 12px;
+  background-color: transparent;
+  background-gradient-direction: none;
+  box-shadow: none;
+}
+.panel-bottom .grouped-window-list-item-box:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+.panel-bottom .grouped-window-list-item-box:focus {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+/* läuft = Akzent-Strich unten am Eintrag */
+.panel-bottom .grouped-window-list-item-box:active,
+.panel-bottom .grouped-window-list-item-box:checked {
+  border-color: transparent;
+  border-bottom-color: @ACCENT@;
+}
+
+/* Trenner zwischen App-Gruppen */
+.panel-bottom .applet-separator {
+  padding: 10px 4px;
+}
+.panel-bottom .applet-separator-line {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Papierkorb und sonstige Applets im Dock */
+.panel-bottom .applet-box {
+  border-radius: 12px;
+}
+.panel-bottom .applet-box:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
