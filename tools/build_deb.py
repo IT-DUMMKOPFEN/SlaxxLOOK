@@ -102,9 +102,11 @@ def main():
         apps = pkg / "usr/share/applications"
         apps.mkdir(parents=True)
         (apps / "slaxx-look.desktop").write_text(DESKTOP)
-        icon = pkg / "usr/share/icons/hicolor/scalable/apps"
-        icon.mkdir(parents=True)
-        shutil.copy(ROOT / "data/assets/slaxx-logo.svg", icon / "slaxx-look.svg")
+        # App-Symbol im einheitlichen Slaxx-Stil (PNG in allen Größen)
+        for size in (32, 48, 64, 128, 256, 512):
+            icon = pkg / f"usr/share/icons/hicolor/{size}x{size}/apps"
+            icon.mkdir(parents=True)
+            shutil.copy(ROOT / f"data/assets/icons/slaxx-look-{size}.png", icon / "slaxx-look.png")
         doc = pkg / "usr/share/doc/slaxx-look"
         doc.mkdir(parents=True)
         (doc / "copyright").write_text(COPYRIGHT)
